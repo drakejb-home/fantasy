@@ -178,7 +178,10 @@ async function exchangeToken(
   });
 
   if (!response.ok) {
-    throw new Error(`Yahoo OAuth token exchange failed (${response.status}).`);
+    const detail = (await response.text()).slice(0, 500);
+    throw new Error(
+      `Yahoo OAuth token exchange failed (${response.status})${detail ? `: ${detail}` : "."}`,
+    );
   }
 
   const result: unknown = await response.json();
