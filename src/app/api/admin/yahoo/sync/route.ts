@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { syncAllSeasons } from "@/lib/yahoo";
+import { syncAllSeasons, YahooApiError } from "@/lib/yahoo";
 
 function isAuthorized(secret: unknown): boolean {
   const expected = process.env.YAHOO_ADMIN_SECRET;
@@ -48,6 +48,10 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error("Yahoo standings sync could not start:", error);
+    if (error instanceof YahooApiError) {
+      return NextResponse.json({ error: error.message }, { status: 502 });
+    }
+
     return NextResponse.json(
       { error: "The Yahoo standings sync could not be completed." },
       { status: 500 },

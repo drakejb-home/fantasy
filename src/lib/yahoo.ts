@@ -48,7 +48,7 @@ export class YahooConnectionRequiredError extends Error {
   }
 }
 
-class YahooApiError extends Error {
+export class YahooApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
