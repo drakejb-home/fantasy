@@ -281,8 +281,9 @@ async function fetchYahooJson(
     return null;
   }
   if (!response.ok) {
+    const detail = (await response.text()).replace(/\s+/g, " ").slice(0, 500);
     throw new YahooApiError(
-      `Yahoo Fantasy API request failed (${response.status}).`,
+      `Yahoo Fantasy API request ${path} failed (${response.status})${detail ? `: ${detail}` : "."}`,
       response.status,
     );
   }
